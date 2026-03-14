@@ -1,0 +1,895 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Noto+Serif+Tamil:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --saffron: #E8742A;
+    --saffron-light: #FDF0E6;
+    --saffron-dark: #B85A18;
+    --turmeric: #D4A017;
+    --turmeric-light: #FBF5E1;
+    --leaf: #3A7D44;
+    --leaf-light: #EAF4EC;
+    --maroon: #8B1A1A;
+    --maroon-light: #F9EAEA;
+    --indigo: #2B4590;
+    --indigo-light: #EBF0FF;
+    --cream: #FDF8F0;
+    --text: var(--color-text-primary);
+    --muted: var(--color-text-secondary);
+  }
+
+  .app-wrap {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    background-color: var(--color-background-tertiary);
+    min-height: 100vh;
+    padding-bottom: 2rem;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, #8B1A1A 0%, #E8742A 60%, #D4A017 100%);
+    color: white;
+    padding: 2rem 1.5rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.07);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 30%;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
+
+  .hero-tamil {
+    font-family: 'Noto Serif Tamil', serif;
+    font-size: 14px;
+    opacity: 0.85;
+    margin-bottom: 10px;
+  }
+
+  .hero-sub {
+    font-size: 13px;
+    opacity: 0.75;
+    font-weight: 300;
+    max-width: 320px;
+  }
+
+  .hero-dots {
+    display: flex;
+    gap: 6px;
+    margin-top: 14px;
+  }
+
+  .hero-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.4);
+  }
+  .hero-dot.active { background: white; }
+
+  .search-bar {
+    margin: -18px 1rem 0;
+    position: relative;
+    z-index: 10;
+  }
+
+  .search-input {
+    width: 100%;
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-secondary);
+    border-radius: 12px;
+    padding: 12px 44px 12px 16px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+  }
+
+  .search-input::placeholder { color: var(--muted); }
+  .search-input:focus { outline: none; border-color: var(--saffron); }
+
+  .search-icon {
+    position: absolute;
+    right: 14px; top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 16px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 1.5rem 1rem 0.6rem;
+  }
+
+  .cat-row {
+    display: flex;
+    gap: 10px;
+    padding: 0 1rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .cat-row::-webkit-scrollbar { display: none; }
+
+  .cat-chip {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .cat-chip:hover { transform: translateY(-2px); }
+
+  .cat-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    border: 0.5px solid rgba(0,0,0,0.08);
+    transition: all 0.2s;
+  }
+
+  .cat-chip.active .cat-icon {
+    transform: scale(1.08);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+
+  .cat-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text);
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .food-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 0 1rem;
+  }
+
+  .food-card {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .food-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
+
+  .food-emoji-area {
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    position: relative;
+  }
+
+  .food-badge {
+    position: absolute;
+    top: 8px; right: 8px;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 7px;
+    border-radius: 20px;
+  }
+
+  .food-body {
+    padding: 10px 12px 12px;
+  }
+
+  .food-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 3px;
+    line-height: 1.3;
+  }
+
+  .food-tamil {
+    font-family: 'Noto Serif Tamil', serif;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .food-tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .food-tag {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+
+  /* Detail overlay */
+  .detail-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 100;
+    display: flex;
+    align-items: flex-end;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+  }
+  .detail-overlay.open { opacity: 1; pointer-events: all; }
+
+  .detail-sheet {
+    background: var(--color-background-primary);
+    border-radius: 20px 20px 0 0;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    transform: translateY(100%);
+    transition: transform 0.3s cubic-bezier(0.32,0,0.67,0);
+    scrollbar-width: none;
+  }
+  .detail-sheet::-webkit-scrollbar { display: none; }
+  .detail-overlay.open .detail-sheet { transform: translateY(0); }
+
+  .sheet-handle {
+    width: 40px; height: 4px;
+    background: var(--color-border-secondary);
+    border-radius: 2px;
+    margin: 12px auto 0;
+  }
+
+  .sheet-hero {
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 64px;
+    position: relative;
+  }
+
+  .sheet-close {
+    position: absolute;
+    top: 12px; right: 16px;
+    width: 28px; height: 28px;
+    background: rgba(255,255,255,0.85);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #333;
+  }
+
+  .sheet-content { padding: 1rem 1.25rem 2rem; }
+
+  .sheet-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  .sheet-tamil {
+    font-family: 'Noto Serif Tamil', serif;
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .sheet-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+  }
+
+  .section-head {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+  }
+
+  .benefit-list {
+    list-style: none;
+    margin-bottom: 1.25rem;
+  }
+  .benefit-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13.5px;
+    color: var(--text);
+    padding: 6px 0;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+    line-height: 1.5;
+  }
+  .benefit-list li:last-child { border-bottom: none; }
+  .benefit-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+
+  .recipe-box {
+    background: var(--color-background-secondary);
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  .recipe-step {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 13.5px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .recipe-step:last-child { margin-bottom: 0; }
+  .step-num {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 500;
+    flex-shrink: 0;
+    color: white;
+  }
+
+  .tip-box {
+    display: flex;
+    gap: 10px;
+    background: var(--turmeric-light);
+    border-left: 3px solid var(--turmeric);
+    border-radius: 0 10px 10px 0;
+    padding: 10px 12px;
+    margin-bottom: 1.25rem;
+  }
+  .tip-box .icon { font-size: 16px; }
+  .tip-text { font-size: 13px; color: var(--text); line-height: 1.5; }
+
+  .featured-row {
+    padding: 0 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .featured-card {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: 16px;
+    display: flex;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .featured-card:hover { transform: translateX(3px); }
+
+  .featured-emoji {
+    width: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    flex-shrink: 0;
+  }
+
+  .featured-body { padding: 12px 12px 12px 0; flex: 1; }
+
+  .featured-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  .featured-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin-bottom: 6px;
+  }
+
+  .featured-arrow {
+    font-size: 12px;
+    color: var(--saffron);
+    font-weight: 500;
+  }
+
+  .bottom-nav {
+    position: sticky;
+    bottom: 0;
+    background: var(--color-background-primary);
+    border-top: 0.5px solid var(--color-border-tertiary);
+    display: flex;
+    padding: 8px 0 12px;
+  }
+
+  .nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+    padding: 4px 0;
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--muted);
+    transition: color 0.15s;
+    border: none;
+    background: none;
+  }
+  .nav-item.active { color: var(--saffron); }
+  .nav-icon { font-size: 20px; }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  .remedy-card {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: 14px;
+    padding: 14px;
+    margin: 0 1rem 10px;
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .remedy-card:hover { transform: translateX(3px); }
+
+  .remedy-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .remedy-emoji {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .remedy-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  .remedy-condition {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 20px;
+  }
+
+  .remedy-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .empty-state {
+    padding: 3rem 1rem;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+  }
+</style>
+
+<div class="app-wrap">
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-title">Tamil Traditional<br>Health Foods</div>
+    <div class="hero-tamil">தமிழ் பாரம்பரிய உணவுகள்</div>
+    <div class="hero-sub">Ancient wisdom for modern wellness — explore millets, herbs & healing foods</div>
+    <div class="hero-dots">
+      <div class="hero-dot active"></div>
+      <div class="hero-dot"></div>
+      <div class="hero-dot"></div>
+    </div>
+  </div>
+
+  <!-- Search -->
+  <div class="search-bar">
+    <input class="search-input" type="text" id="searchInput" placeholder="Search foods, herbs, remedies..." oninput="handleSearch(this.value)">
+    <span class="search-icon">🔍</span>
+  </div>
+
+  <!-- Tabs -->
+  <div style="display:flex;gap:0;padding:1.2rem 1rem 0;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:0;">
+    <button onclick="switchTab('explore')" class="tab-btn active" id="tab-explore" style="flex:1;background:none;border:none;border-bottom:2px solid var(--saffron);padding:8px 0;font-size:13px;font-weight:500;color:var(--saffron);cursor:pointer;font-family:'DM Sans',sans-serif;">Explore</button>
+    <button onclick="switchTab('remedies')" class="tab-btn" id="tab-remedies" style="flex:1;background:none;border:none;border-bottom:2px solid transparent;padding:8px 0;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer;font-family:'DM Sans',sans-serif;">Remedies</button>
+    <button onclick="switchTab('featured')" class="tab-btn" id="tab-featured" style="flex:1;background:none;border:none;border-bottom:2px solid transparent;padding:8px 0;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer;font-family:'DM Sans',sans-serif;">Featured</button>
+  </div>
+
+  <!-- Explore Tab -->
+  <div id="content-explore" class="tab-content active">
+    <div class="section-label">Browse by category</div>
+    <div class="cat-row" id="catRow">
+      <div class="cat-chip active" onclick="filterCat('all',this)">
+        <div class="cat-icon" style="background:#FDF0E6;">🌾</div>
+        <div class="cat-label">All</div>
+      </div>
+      <div class="cat-chip" onclick="filterCat('millets',this)">
+        <div class="cat-icon" style="background:#FBF5E1;">🌿</div>
+        <div class="cat-label">Millets</div>
+      </div>
+      <div class="cat-chip" onclick="filterCat('herbal',this)">
+        <div class="cat-icon" style="background:#EAF4EC;">🍵</div>
+        <div class="cat-label">Herbal</div>
+      </div>
+      <div class="cat-chip" onclick="filterCat('medicinal',this)">
+        <div class="cat-icon" style="background:#F9EAEA;">💊</div>
+        <div class="cat-label">Medicinal</div>
+      </div>
+      <div class="cat-chip" onclick="filterCat('spices',this)">
+        <div class="cat-icon" style="background:#FFF3E0;">🧡</div>
+        <div class="cat-label">Spices</div>
+      </div>
+    </div>
+
+    <div class="section-label">Traditional foods</div>
+    <div class="food-grid" id="foodGrid"></div>
+    <div id="emptyState" class="empty-state" style="display:none;">No foods found. Try a different search!</div>
+  </div>
+
+  <!-- Remedies Tab -->
+  <div id="content-remedies" class="tab-content">
+    <div class="section-label" style="margin-top:0.5rem;">Home remedies</div>
+    <div id="remedyList"></div>
+  </div>
+
+  <!-- Featured Tab -->
+  <div id="content-featured" class="tab-content">
+    <div class="section-label" style="margin-top:0.5rem;">Today's pick</div>
+    <div style="margin:0 1rem 1rem;background:linear-gradient(135deg,#8B1A1A,#E8742A);border-radius:16px;padding:16px;color:white;">
+      <div style="font-size:36px;margin-bottom:8px;">🌾</div>
+      <div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;margin-bottom:4px;">Kambu (Pearl Millet)</div>
+      <div style="font-size:12px;opacity:0.8;line-height:1.6;">Rich in iron and fibre, kambu porridge is a traditional breakfast that keeps you energised all day. Ideal for summer heat.</div>
+    </div>
+    <div class="section-label">Seasonal specials</div>
+    <div class="featured-row" id="featuredList"></div>
+  </div>
+
+  <!-- Bottom Nav -->
+  <div class="bottom-nav">
+    <button class="nav-item active" id="nav-home" onclick="switchTab('explore');setActiveNav('home')">
+      <span class="nav-icon">🏠</span>Home
+    </button>
+    <button class="nav-item" id="nav-cat" onclick="switchTab('remedies');setActiveNav('cat')">
+      <span class="nav-icon">🌿</span>Remedies
+    </button>
+    <button class="nav-item" id="nav-feat" onclick="switchTab('featured');setActiveNav('feat')">
+      <span class="nav-icon">⭐</span>Featured
+    </button>
+    <button class="nav-item" id="nav-info" onclick="showInfo()">
+      <span class="nav-icon">ℹ️</span>About
+    </button>
+  </div>
+</div>
+
+<!-- Detail Sheet -->
+<div class="detail-overlay" id="detailOverlay" onclick="closeDetail(event)">
+  <div class="detail-sheet" id="detailSheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-hero" id="sheetHero">
+      <button class="sheet-close" onclick="closeSheet()">✕</button>
+    </div>
+    <div class="sheet-content" id="sheetContent"></div>
+  </div>
+</div>
+
+<script>
+const foods = [
+  {
+    id:1, name:"Ragi (Finger Millet)", tamil:"கேழ்வரகு", cat:"millets", emoji:"🌾",
+    bg:"#FBF5E1", badge:"High Calcium", badgeColor:"#D4A017", badgeLight:"#FBF5E1",
+    tags:["Calcium Rich","Diabetic-friendly","Gluten-free"],
+    tagColors:["#3A7D44","#2B4590","#8B1A1A"],
+    desc:"Ragi, known as the 'grain of the poor', is one of the most nutritious millets native to South India. It has been consumed for centuries as a staple in Tamil households.",
+    benefits:["Controls blood sugar levels and prevents diabetes","Excellent source of calcium — better than most grains","Rich in amino acids, especially methionine","Helps in weight management and boosts metabolism","Great for bone health, especially in growing children"],
+    steps:["Mix 2 tbsp ragi flour with a little water into a smooth paste","Boil 2 cups of water with a pinch of salt","Add ragi paste slowly while stirring continuously","Cook on low flame for 10 minutes, stirring to avoid lumps","Season with cumin and serve hot with buttermilk"],
+    tip:"Germinating ragi before use enhances its nutritional profile and increases bioavailability of iron and calcium.",
+    stepColor:"#D4A017"
+  },
+  {
+    id:2, name:"Kambu (Pearl Millet)", tamil:"கம்பு", cat:"millets", emoji:"🌿",
+    bg:"#EAF4EC", badge:"Iron Rich", badgeColor:"#3A7D44", badgeLight:"#EAF4EC",
+    tags:["Iron Rich","Cooling","Summer food"],
+    tagColors:["#3A7D44","#2B4590","#E8742A"],
+    desc:"Kambu is a powerhouse grain that has been cultivated in Tamil Nadu for thousands of years. Its cooling properties make it ideal for hot climates.",
+    benefits:["Highest iron content among all millets","Cools the body in hot weather","Reduces cholesterol levels","Improves digestion and prevents constipation","Boosts immunity and energy levels"],
+    steps:["Soak kambu flour overnight for best results","Blend with water to a smooth batter consistency","Heat a pan and add the batter with buttermilk","Stir gently until it thickens to porridge consistency","Garnish with shallots and green chillies"],
+    tip:"Kambu koozh (porridge) mixed with buttermilk is a traditional cooling drink consumed during Tamil summer festivals.",
+    stepColor:"#3A7D44"
+  },
+  {
+    id:3, name:"Thaen (Raw Honey)", tamil:"தேன்", cat:"medicinal", emoji:"🍯",
+    bg:"#FDF0E6", badge:"Healing", badgeColor:"#E8742A", badgeLight:"#FDF0E6",
+    tags:["Antibacterial","Antioxidant","Natural sweetener"],
+    tagColors:["#8B1A1A","#2B4590","#D4A017"],
+    desc:"Pure Tamil forest honey has been used in Siddha medicine for over 3000 years. It is considered a universal healer in traditional Tamil medicine.",
+    benefits:["Powerful antibacterial and antifungal properties","Soothes sore throats and coughs naturally","Rich in antioxidants that fight free radicals","Helps heal wounds and burns when applied topically","Boosts immunity when consumed regularly"],
+    steps:["Use only raw, unprocessed forest honey","Mix 1 tsp with warm water (not boiling) and lemon juice","Consume on an empty stomach every morning","Can be applied directly on cuts and wounds","Mix with ginger juice for cold and cough relief"],
+    tip:"Never heat honey above 40°C — this destroys its beneficial enzymes. Always consume at room temperature or with lukewarm water.",
+    stepColor:"#D4A017"
+  },
+  {
+    id:4, name:"Nannari Sherbet", tamil:"நன்னாரி", cat:"herbal", emoji:"🧉",
+    bg:"#EBF0FF", badge:"Cooling", badgeColor:"#2B4590", badgeLight:"#EBF0FF",
+    tags:["Blood purifier","Cooling","Summer drink"],
+    tagColors:["#8B1A1A","#2B4590","#3A7D44"],
+    desc:"Made from the roots of the Hemidesmus indicus plant, Nannari sherbet is a traditional Tamil cooler with profound medicinal properties.",
+    benefits:["Purifies blood and improves skin complexion","Excellent body coolant in summer heat","Treats urinary tract infections naturally","Reduces body heat and prevents heat stroke","Improves digestion and reduces acidity"],
+    steps:["Soak nannari roots in water for 2 hours","Boil gently and strain the liquid","Add palm sugar (panakadu) to taste","Mix with rose water and chilled water","Serve over ice with a squeeze of lime"],
+    tip:"Authentic nannari roots have a distinctive vanilla-like fragrance. Synthetic versions lack the true medicinal benefits.",
+    stepColor:"#2B4590"
+  },
+  {
+    id:5, name:"Turmeric Milk", tamil:"மஞ்சள் பால்", cat:"medicinal", emoji:"🥛",
+    bg:"#FBF5E1", badge:"Anti-inflammatory", badgeColor:"#D4A017", badgeLight:"#FBF5E1",
+    tags:["Anti-inflammatory","Immunity","Sleep aid"],
+    tagColors:["#E8742A","#3A7D44","#2B4590"],
+    desc:"Known as 'golden milk', turmeric milk has been the go-to remedy in Tamil homes for generations. Curcumin in turmeric is one of the most studied natural compounds.",
+    benefits:["Reduces inflammation throughout the body","Boosts immunity against common colds and flu","Improves sleep quality significantly","Anti-cancer properties under clinical study","Strengthens bones when combined with milk calcium"],
+    steps:["Heat 1 cup of full-fat milk gently","Add 1/2 tsp turmeric powder and a pinch of black pepper","Black pepper enhances curcumin absorption by 2000%","Add a pinch of dry ginger and cinnamon","Sweeten with jaggery and consume warm before bed"],
+    tip:"Always add black pepper to turmeric preparations. Piperine in pepper dramatically increases the bioavailability of curcumin.",
+    stepColor:"#D4A017"
+  },
+  {
+    id:6, name:"Kollu (Horse Gram)", tamil:"கொள்ளு", cat:"millets", emoji:"🫘",
+    bg:"#F9EAEA", badge:"Protein Rich", badgeColor:"#8B1A1A", badgeLight:"#F9EAEA",
+    tags:["Weight loss","Protein","Kidney health"],
+    tagColors:["#3A7D44","#D4A017","#2B4590"],
+    desc:"Horse gram is considered a poor man's protein in Tamil culture, yet it is extraordinarily rich in nutrients. It has been used for centuries in Siddha medicine.",
+    benefits:["Highest protein content among all legumes","Dissolves kidney and gall bladder stones","Excellent for weight loss and reducing fat","Controls diabetes by regulating blood sugar","Rich in iron — ideal for anaemia patients"],
+    steps:["Soak kollu overnight and pressure cook until soft","Grind with coconut, cumin and garlic into a chutney","Or prepare rasam (kollu rasam) with tamarind","Season with mustard, curry leaves and red chilli","Serve as a side dish or drink as rasam"],
+    tip:"Kollu rasam made with tamarind is traditionally given to new mothers to prevent postpartum weight gain.",
+    stepColor:"#8B1A1A"
+  }
+];
+
+const remedies = [
+  { emoji:"🌶️", name:"Pepper & Honey Mix", condition:"Cold & Cough", condColor:"#E8742A", condLight:"#FDF0E6",
+    desc:"Grind 5 peppercorns with raw honey. Consume twice daily. Black pepper's piperine and honey's antimicrobial properties clear congestion and soothe the throat." },
+  { emoji:"🫚", name:"Gingelly Oil Pull", condition:"Oral Health", condColor:"#3A7D44", condLight:"#EAF4EC",
+    desc:"Swish 1 tablespoon of sesame oil in mouth for 15 minutes on an empty stomach. Ancient Tamil practice that removes harmful bacteria and whitens teeth naturally." },
+  { emoji:"🌿", name:"Nilavembu Kudineer", condition:"Fever & Dengue", condColor:"#8B1A1A", condLight:"#F9EAEA",
+    desc:"A classical Siddha herbal decoction made from dried nilavembu (Andrographis paniculata). Proven effective against dengue fever and chikungunya." },
+  { emoji:"🧄", name:"Garlic & Jaggery", condition:"Digestion", condColor:"#2B4590", condLight:"#EBF0FF",
+    desc:"Crush 3 garlic cloves with a small piece of jaggery. Consume before meals to improve digestion, reduce gas, and strengthen gut flora." },
+  { emoji:"🌸", name:"Rose Water & Aloe", condition:"Skin Health", condColor:"#D4A017", condLight:"#FBF5E1",
+    desc:"Mix equal parts rose water and fresh aloe vera gel. Apply on face for 20 minutes. Traditional Tamil beauty remedy for glowing, blemish-free skin." },
+  { emoji:"☕", name:"Vendhaya Keerai Tea", condition:"Diabetes", condColor:"#3A7D44", condLight:"#EAF4EC",
+    desc:"Brew dried fenugreek leaves into a tea. Drink before meals. Galactomannan in fenugreek slows glucose absorption and regulates blood sugar naturally." }
+];
+
+const featured = [
+  { emoji:"🍛", name:"Pongal with Ghee", desc:"Sacred harvest dish. The slow-cooked rice and lentils with clarified butter provide complete amino acids.", color:"#FBF5E1", border:"#D4A017" },
+  { emoji:"🥥", name:"Coconut Water Fast", desc:"Traditional single-day coconut water detox — clears kidneys and resets digestive system.", color:"#EAF4EC", border:"#3A7D44" },
+  { emoji:"🫖", name:"Mukkutu Kasayam", desc:"Three-spice decoction of pepper, dry ginger and long pepper. Ancient remedy for respiratory issues.", color:"#FDF0E6", border:"#E8742A" },
+  { emoji:"🌰", name:"Chukku Kaapi", desc:"Dry ginger coffee — warming, digestive, and perfect for monsoon mornings when regular coffee drains energy.", color:"#F9EAEA", border:"#8B1A1A" }
+];
+
+let currentCat = 'all';
+
+function renderFoods(list) {
+  const grid = document.getElementById('foodGrid');
+  const empty = document.getElementById('emptyState');
+  if (!list.length) { grid.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display='none';
+  grid.innerHTML = list.map(f => `
+    <div class="food-card" onclick="openDetail(${f.id})">
+      <div class="food-emoji-area" style="background:${f.bg};">
+        <span>${f.emoji}</span>
+        <span class="food-badge" style="background:${f.badgeLight};color:${f.badgeColor};">${f.badge}</span>
+      </div>
+      <div class="food-body">
+        <div class="food-name">${f.name}</div>
+        <div class="food-tamil">${f.tamil}</div>
+        <div class="food-tag-row">
+          ${f.tags.slice(0,2).map((t,i)=>`<span class="food-tag" style="background:${f.tagColors[i]}18;color:${f.tagColors[i]};">${t}</span>`).join('')}
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderRemedies() {
+  document.getElementById('remedyList').innerHTML = remedies.map(r => `
+    <div class="remedy-card" onclick="openRemedyDetail('${r.name}')">
+      <div class="remedy-header">
+        <div class="remedy-emoji" style="background:${r.condLight};">${r.emoji}</div>
+        <div>
+          <div class="remedy-name">${r.name}</div>
+          <span class="remedy-condition" style="background:${r.condLight};color:${r.condColor};">${r.condition}</span>
+        </div>
+      </div>
+      <div class="remedy-desc">${r.desc}</div>
+    </div>
+  `).join('');
+}
+
+function renderFeatured() {
+  document.getElementById('featuredList').innerHTML = featured.map(f => `
+    <div class="featured-card" style="border-left:3px solid ${f.border};">
+      <div class="featured-emoji" style="background:${f.color};">${f.emoji}</div>
+      <div class="featured-body">
+        <div class="featured-name">${f.name}</div>
+        <div class="featured-desc">${f.desc}</div>
+        <div class="featured-arrow">Learn more →</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterCat(cat, el) {
+  currentCat = cat;
+  document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  const filtered = cat === 'all' ? foods : foods.filter(f => f.cat === cat);
+  renderFoods(filtered);
+}
+
+function handleSearch(q) {
+  const query = q.toLowerCase();
+  const filtered = foods.filter(f =>
+    f.name.toLowerCase().includes(query) ||
+    f.tamil.includes(query) ||
+    f.tags.some(t => t.toLowerCase().includes(query)) ||
+    f.desc.toLowerCase().includes(query)
+  );
+  renderFoods(filtered);
+}
+
+function switchTab(tab) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.style.borderBottomColor = 'transparent';
+    b.style.color = 'var(--muted)';
+  });
+  document.getElementById('content-'+tab).classList.add('active');
+  const btn = document.getElementById('tab-'+tab);
+  if(btn) { btn.style.borderBottomColor='var(--saffron)'; btn.style.color='var(--saffron)'; }
+}
+
+function setActiveNav(n) {
+  document.querySelectorAll('.nav-item').forEach(i=>i.classList.remove('active'));
+  document.getElementById('nav-'+n).classList.add('active');
+}
+
+function openDetail(id) {
+  const f = foods.find(x=>x.id===id);
+  if(!f) return;
+  document.getElementById('sheetHero').style.background = f.bg;
+  document.getElementById('sheetHero').innerHTML = `
+    <span style="font-size:64px;">${f.emoji}</span>
+    <button class="sheet-close" onclick="closeSheet()">✕</button>
+  `;
+  document.getElementById('sheetContent').innerHTML = `
+    <div class="sheet-name">${f.name}</div>
+    <div class="sheet-tamil">${f.tamil}</div>
+    <div class="sheet-desc">${f.desc}</div>
+    <div class="section-head">Health Benefits</div>
+    <ul class="benefit-list">
+      ${f.benefits.map(b=>`<li><span class="benefit-dot" style="background:${f.stepColor};"></span>${b}</li>`).join('')}
+    </ul>
+    <div class="section-head">How to Prepare</div>
+    <div class="recipe-box">
+      ${f.steps.map((s,i)=>`<div class="recipe-step"><span class="step-num" style="background:${f.stepColor};">${i+1}</span><span>${s}</span></div>`).join('')}
+    </div>
+    <div class="tip-box">
+      <span class="icon">💡</span>
+      <span class="tip-text"><strong>Traditional Tip:</strong> ${f.tip}</span>
+    </div>
+  `;
+  document.getElementById('detailOverlay').classList.add('open');
+}
+
+function openRemedyDetail(name) {
+  const r = remedies.find(x=>x.name===name);
+  if(!r) return;
+  document.getElementById('sheetHero').style.background = r.condLight;
+  document.getElementById('sheetHero').innerHTML = `
+    <span style="font-size:64px;">${r.emoji}</span>
+    <button class="sheet-close" onclick="closeSheet()">✕</button>
+  `;
+  document.getElementById('sheetContent').innerHTML = `
+    <div class="sheet-name">${r.name}</div>
+    <div class="sheet-tamil" style="margin-bottom:12px;">${r.condition}</div>
+    <div class="sheet-desc">${r.desc}</div>
+    <div class="tip-box">
+      <span class="icon">⚠️</span>
+      <span class="tip-text">These are traditional home remedies. Consult a qualified Siddha or Ayurvedic practitioner for serious conditions.</span>
+    </div>
+  `;
+  document.getElementById('detailOverlay').classList.add('open');
+}
+
+function closeDetail(e) {
+  if(e.target === document.getElementById('detailOverlay')) closeSheet();
+}
+function closeSheet() {
+  document.getElementById('detailOverlay').classList.remove('open');
+}
+
+function showInfo() {
+  setActiveNav('info');
+  document.getElementById('sheetHero').style.background = '#FDF0E6';
+  document.getElementById('sheetHero').innerHTML = `<span style="font-size:64px;">🏺</span><button class="sheet-close" onclick="closeSheet()">✕</button>`;
+  document.getElementById('sheetContent').innerHTML = `
+    <div class="sheet-name">About This App</div>
+    <div class="sheet-desc">This app preserves and promotes the rich tradition of Tamil health foods, rooted in Siddha medicine — one of the world's oldest medical systems, developed in ancient Tamil Nadu over 5000 years ago.</div>
+    <div class="section-head">Our Mission</div>
+    <ul class="benefit-list">
+      <li><span class="benefit-dot" style="background:#E8742A;"></span>Revive awareness of traditional nutritious foods</li>
+      <li><span class="benefit-dot" style="background:#3A7D44;"></span>Make ancient wellness knowledge accessible</li>
+      <li><span class="benefit-dot" style="background:#D4A017;"></span>Promote preventive healthcare through diet</li>
+      <li><span class="benefit-dot" style="background:#2B4590;"></span>Preserve Tamil cultural heritage and recipes</li>
+    </ul>
+    <div class="tip-box">
+      <span class="icon">📜</span>
+      <span class="tip-text">All content is based on traditional Siddha texts, folk knowledge, and modern nutritional research on Tamil traditional foods.</span>
+    </div>
+  `;
+  document.getElementById('detailOverlay').classList.add('open');
+}
+
+renderFoods(foods);
+renderRemedies();
+renderFeatured();
+</script>
